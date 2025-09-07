@@ -50,24 +50,31 @@ Este documento presenta el análisis técnico y la implementación de una soluci
 
 ### 1.3 Comparación Visual Figma vs Plataforma
 
-**Complejidad:** Media  
+**Complejidad:** Media-Alta  
 **Criticidad:** Media
 
 **Desafíos identificados:**
-- Acceso limitado a archivos Figma de diseño
-- Elementos dinámicos y animaciones en la plataforma
-- Diferencias de resolución y viewport
-- Tolerancia a cambios menores vs cambios significativos
+- Acceso limitado a archivos Figma durante el desarrollo del framework
+- Elementos dinámicos inherentes a la naturaleza social de EPX (feeds, notificaciones, timestamps)
+- Contenido variable que cambia constantemente entre ejecuciones
+- Imposibilidad de comparaciones pixel-perfect en aplicaciones con contenido social dinámico
+
+**Solución implementada:**
+- Sistema de documentación visual automatizada que genera capturas estructuradas
+- Captura sistemática de componentes clave y layouts responsive
+- Framework preparado para comparación directa una vez disponible acceso a Figma
+- Enfoque de documentación que acepta la naturaleza dinámica de EPX
 
 **Criterios de validación:**
-- Comparación de componentes clave de UI
-- Validación responsive en múltiples viewports
-- Detección de regresiones visuales
-- Documentación de estado actual vs esperado
+- Generación automatizada de documentación visual de estado actual
+- Capturas organizadas por componente y viewport
+- Preparación de evidencias para comparación manual vs diseños
+- Validación responsive en múltiples dispositivos
 
-**Factibilidad de automatización:** 75%
-- Parcialmente automatizable con limitaciones
-- Requiere definición manual de baselines
+**Factibilidad de automatización:** 85%
+- Totalmente automatizable para generación de documentación
+- Requiere análisis manual para comparación final contra Figma
+- Framework adaptable para comparaciones automatizadas futuras cuando esté disponible acceso a diseños de referencia
 
 ## 2. Viabilidad de Automatización
 
@@ -76,7 +83,7 @@ Este documento presenta el análisis técnico y la implementación de una soluci
 **Casos aptos para automatización completa:**
 - C.A.R.L. flujos de IA (implementado)
 - Posting limits con usuarios nuevos (implementado)
-- Comparación visual baseline (implementado)
+- Documentación visual sistemática (implementado)
 
 **Beneficios:**
 - Ejecución consistente y repetible
@@ -188,6 +195,27 @@ this.emailInput = this.page
 - Variables de entorno seguras
 - Exclusión selectiva de pruebas según contexto
 
+### 3.5 Visual Testing Implementation
+
+**Framework de Documentación Visual:**
+```typescript
+test('captura sistemática para análisis comparativo vs Figma', async ({ page }) => {
+  // Generación automatizada de capturas para comparación manual
+  // Documentación de layouts responsive
+  // Aislamiento de componentes clave
+  // Estructura organizada para análisis posterior
+});
+```
+
+**Características técnicas:**
+- Captura automatizada de estados de UI actuales
+- Documentación responsive multi-viewport
+- Aislamiento de componentes individuales
+- Preparación para comparación contra diseños de Figma
+
+**Enfoque adaptativo:**
+Reconociendo que EPX es una plataforma social con contenido altamente dinámico, se implementó un sistema de documentación visual que genera evidencias estructuradas para análisis manual contra diseños de referencia, evitando comparaciones pixel-perfect que serían inviables debido a la naturaleza variable del contenido.
+
 ## 4. Approach Alternativo: Low-Code/No-Code
 
 ### 4.1 Herramientas Evaluadas
@@ -217,18 +245,76 @@ this.emailInput = this.page
 - **Contras:** Enfoque únicamente visual
 - **Viabilidad:** 75% - Complementario a solución actual
 
+**Model Context Protocol (MCP) Tools:**
+- **Pros:** Automatización inteligente vía AI, generación de casos de prueba, análisis semántico de resultados
+- **Contras:** Tecnología emergente, requiere configuración de modelos, dependencia de APIs externas
+- **Viabilidad:** 70% - Prometedor para generación de casos y análisis de contenido IA
+
 ### 4.2 Implementación Low-Code Híbrida
 
 **Estrategia recomendada:**
 1. **Base en Playwright** para lógica compleja
 2. **Applitools/Percy** para comparaciones visuales
-3. **Postman/Newman** para APIs de soporte
-4. **Zapier/Microsoft Power Automate** para workflows auxiliares
+3. **MCP Tools** para generación inteligente de casos y análisis de contenido IA
+4. **Postman/Newman** para APIs de soporte
+5. **Zapier/Microsoft Power Automate** para workflows auxiliares
 
 **Flujo propuesto:**
 ```
-Playwright (Core Testing) → Applitools (Visual) → Dashboard (Results)
+Playwright (Core Testing) → MCP (AI Analysis) → Applitools (Visual) → Dashboard (Results)
 ```
+
+### 4.3 Model Context Protocol (MCP) en QA Automation
+
+**Aplicaciones específicas para EPX:**
+
+**Generación inteligente de casos de prueba:**
+- Análisis del comportamiento de C.A.R.L. para generar preguntas de prueba variadas
+- Creación automática de datasets para testing de límites
+- Generación de escenarios edge case basados en patrones de uso
+
+**Validación semántica de respuestas IA:**
+- Análisis de calidad y coherencia de respuestas de C.A.R.L.
+- Detección automática de respuestas incorrectas o fuera de contexto
+- Validación de tono y estilo apropiado para diferentes tipos de consultas
+
+**Análisis de regresiones inteligente:**
+- Comparación semántica de interfaces (más allá de píxeles)
+- Detección de cambios significativos vs. cambios cosméticos
+- Análisis de impacto de cambios en la experiencia de usuario
+
+**Configuración MCP recomendada:**
+```javascript
+// Ejemplo de integración MCP para validación de C.A.R.L.
+const mcpClient = new MCPClient({
+  model: "claude-3-sonnet",
+  context: "EPX QA Automation"
+});
+
+async validateCarlResponse(question: string, response: string) {
+  const analysis = await mcpClient.analyze({
+    prompt: `Evalúa si esta respuesta de C.A.R.L. es apropiada:
+    Pregunta: ${question}
+    Respuesta: ${response}
+    Criterios: relevancia, completitud, tono profesional`,
+    outputFormat: "structured"
+  });
+  
+  return analysis.score > 0.8;
+}
+```
+
+**Beneficios del MCP en contexto EPX:**
+- Reducción de falsos positivos en validación de contenido IA
+- Generación automática de casos de prueba más diversos
+- Análisis más sofisticado de regresiones visuales
+- Capacidad de adaptarse a cambios en el comportamiento de C.A.R.L.
+
+**Limitaciones actuales:**
+- Dependencia de conectividad y APIs externas
+- Costo asociado a llamadas de modelo
+- Curva de aprendizaje para configuración inicial
+- Variabilidad en resultados según modelo utilizado
 
 ## 5. Análisis Comparativo: Pros y Contras
 
@@ -277,6 +363,31 @@ Playwright (Core Testing) → Applitools (Visual) → Dashboard (Results)
 - Pruebas de regresión básicas
 - Validaciones de formularios estáticos
 - Casos que no requieren lógica compleja
+
+### 5.3 Model Context Protocol (MCP)
+
+**Pros:**
+- Automatización inteligente mediante AI
+- Análisis semántico avanzado de contenido
+- Generación automática de casos de prueba
+- Adaptabilidad a cambios en comportamiento IA
+- Reducción de mantenimiento manual de assertions
+- Capacidad de análisis contextual profundo
+
+**Contras:**
+- Tecnología emergente con ecosistema en desarrollo
+- Dependencia de APIs externas y conectividad
+- Costo asociado a llamadas de modelo
+- Variabilidad en resultados según modelo
+- Curva de aprendizaje especializada
+- Posible over-engineering para casos simples
+
+**Casos de uso óptimos:**
+- Validación de contenido generado por IA
+- Análisis semántico de respuestas de C.A.R.L.
+- Generación de datasets de prueba diversos
+- Detección inteligente de regresiones de experiencia
+- Casos donde la lógica tradicional es insuficiente
 
 ### 5.4 Híbrido (Recomendado para Producción)
 
@@ -335,7 +446,7 @@ Playwright (Core Testing) → Applitools (Visual) → Dashboard (Results)
 
 ## 8. Conclusiones
 
-La implementación con Playwright ha demostrado ser la solución más efectiva para los desafíos específicos de EPX. La arquitectura modular y los patrones implementados proporcionan una base sólida para expansión futura. 
+La implementación con Playwright ha demostrado ser la solución más efectiva para los desafíos específicos de EPX. La arquitectura modular y los patrones implementados proporcionan una base sólida para expansión futura.
 
 **Factores clave de éxito:**
 - Manejo sofisticado de timing variables en IA
